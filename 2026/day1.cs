@@ -6,18 +6,30 @@ var testInput = "290 698 821 273 410 859 292 272 629 440 993 285 179 686 492 880
 
 var ints = testInput.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(x => !String.IsNullOrWhiteSpace(x)).Select(x => Convert.ToInt32(x)).ToList();
 
-var groupedAndSorted = ints.GroupBy(x =>x).Select(x => new Tuple<int,int>(x.First(),x.Count())).OrderByDescending(g => g.Item2).Take(3);
+var grouped = ints.GroupBy(x =>x).Select(x => new Tuple<int,int>(x.First(),x.Count()));
 
-foreach(var g in groupedAndSorted)
+var groupedAndSortedDesc = grouped.OrderByDescending(g => g.Item2).Take(3);
+
+var groupedAndSorted = grouped.OrderBy(g => g.Item2).Take(3);
+
+/*foreach(var g in groupedAndSorted)
 {
    Console.WriteLine($"{g.Item1}: {g.Item2}"); 
+}*/
+
+var star1 = 1;
+foreach(var g in groupedAndSortedDesc)
+{
+
+    star1 *= g.Item1;
 }
 
-var total = 1;
+var star2 = 1;
 foreach(var g in groupedAndSorted)
 {
-    
-    total *= g.Item1;
+
+    star2 *= g.Item1;
 }
 
-Console.WriteLine(total);
+Console.WriteLine(star1);
+Console.WriteLine(star2);
